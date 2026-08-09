@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      
+      <a-assets>
+        <a-asset-item id="jantungModel" src="https://modelviewer.dev/shared-assets/models/Heart.glb"></a-asset-item>
+        <a-asset-item id="otModel" src="https://modelviewer.dev/shared-assets/models/Muscle.glb"></a-asset-item>
+        <a-asset-item id="tulangModel" src="https://modelviewer.dev/shared-assets/models/Skeleton.glb"></a-asset-item>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-gltf-model rotation="0 0 0 " position="0 0.1 0" scale="0.5 0.5 0.5" src="#jantungModel"></a-gltf-model>
+        <a-text value="JANTUNG" position="0 -0.2 0" align="center" color="red" width="2"></a-text>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 1">
+        <a-gltf-model rotation="0 0 0 " position="0 0.1 0" scale="0.5 0.5 0.5" src="#otModel"></a-gltf-model>
+        <a-text value="OTOT" position="0 -0.2 0" align="center" color="orange" width="2"></a-text>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 2">
+        <a-gltf-model rotation="0 0 0 " position="0 0.1 0" scale="0.5 0.5 0.5" src="#tulangModel"></a-gltf-model>
+        <a-text value="TULANG" position="0 -0.2 0" align="center" color="white" width="2"></a-text>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
